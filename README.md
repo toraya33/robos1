@@ -1,12 +1,30 @@
 # robos1
 
-# passcheckコマンド
+# wordcounterコマンド
 ![test](https://github.com/toraya33/robos1/actions/workflows/test.yml/badge.svg)
 
-標準入力から読み込んだパスワードの強度を出す。
+- 標準入力から読み込んだ文字数を出力してくれる。全角、半角のスペースはカウントされない。
+アルファベット、平仮名、片仮名、漢字をカウントできる。
+
+##インストール方法
+- GitHubからリポジトリをクローンします。
+```bash
+$ git clone https://github.com/toraya33/robos1.git
+```
 
 ## 使い方
-- ./passcheck < パスワード >と打ち込む。弱い・普通・強いの三段階でパスワードの強度が分かる。
+- 以下のコマンドを実行します。（例）
+```bash
+$ echo "Hello World" | python3 ./wordcounter
+10
+```
+
+## テスト方法
+- 以下のコマンドでテストを実行します。
+```bash
+$ bash test.bash
+OK
+```
 ## 必要なソフトウェア
 - Python
   - テスト済みバージョン: 3.10〜3.14

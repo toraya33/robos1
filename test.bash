@@ -19,9 +19,13 @@ out=$(echo "こんにちは" | python3 ./wordcounter)
 [ "$?" = 0 ]      || ng "$LINENO"
 [ "${out}" = "5" ] || ng "$LINENO"
 
-out=$(echo "Python" | python3 ./wordcounter)
+out=$(echo "コンニチハ" | python3 ./wordcounter)
 [ "$?" = 0 ]      || ng "$LINENO"
-[ "${out}" = "6" ] || ng "$LINENO"
+[ "${out}" = "5" ] || ng "$LINENO"
+
+out=$(echo "ABCDE" | python3 ./wordcounter)
+[ "$?" = 0 ]      || ng "$LINENO"
+[ "${out}" = "5" ] || ng "$LINENO"
 
 out=$(echo "一度目運命　二度奇跡　三度目必然　四運命" | python3 ./wordcounter)
 [ "$?" = 0 ]      || ng "$LINENO"
@@ -29,19 +33,19 @@ out=$(echo "一度目運命　二度奇跡　三度目必然　四運命" | pyth
 
 ### STRANGE INPUT ###
 
-out=$(echo "" | python3 ./wordcounter)
+out=$(echo "" | python3 ./wordcounter 2>/dev/null)
 [ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
-out=$(python3 ./wordcounter < /dev/null)
+out=$(python3 ./wordcounter < /dev/null 2>/dev/null)
 [ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
-out=$(echo "   " | python3 ./wordcounter)
+out=$(echo "   " | python3 ./wordcounter 2>/dev/null)
 [ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
-out=$(echo "　　　" | python3 ./wordcounter)
+out=$(echo "　　　" | python3 ./wordcounter 2>/dev/null)
 [ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
