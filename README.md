@@ -22,7 +22,7 @@ $ echo "Hello World" | python3 ./wordcounter
 ## テスト方法
 - 以下のコマンドでテストを実行します。
 ```bash
-$ bash test.bash
+$ ./test.bash
 OK
 ```
 ## 必要なソフトウェア
