@@ -10,12 +10,15 @@ def main():
         print("エラー：入力がありません。", file=sys.stderr)
         return 1
 
-    if text == "":
+    if text.strip() == "":
         print("エラー：文章がありません。", file=sys.stderr)
         return 1
 
-    count = len(text)
+    text = text.replace(" ", "")
+    text = text.replace("　", "")
+    text = text.replace("\t", "")
 
+    count = len(text)
     print(count)
 
     return 0

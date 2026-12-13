@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 ng () {
-    echo ${1}行目のテスト失敗
+    echo "${1}行目のテスト失敗" >&2
     res=1
 }
 
@@ -11,33 +11,39 @@ res=0
 
 ### NORMAL INPUT ###
 
-out=$(./passcheck Abc12345!)
-[ "$?" = 0 ]      || ng "$LINENO"
-[ "${out}" = "強い" ] || ng "$LINENO"
+out=$(echo "Hello World" | python3 ./wordcounter)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = "10" ] || ng "$LINENO"
 
-out=$(./passcheck abcdefgh)
+out=$(echo "こんにちは" | python3 ./wordcounter)
 [ "$?" = 0 ]      || ng "$LINENO"
-[ "${out}" = "弱い" ] || ng "$LINENO"
+[ "${out}" = "5" ] || ng "$LINENO"
 
-out=$(./passcheck abc12345)
+out=$(echo "Python" | python3 ./wordcounter)
 [ "$?" = 0 ]      || ng "$LINENO"
-[ "${out}" = "普通" ] || ng "$LINENO"
+[ "${out}" = "6" ] || ng "$LINENO"
 
+out=$(echo "一度目運命　二度奇跡　三度目必然　四運命" | python3 ./wordcounter)
+[ "$?" = 0 ]      || ng "$LINENO"
+[ "${out}" = "17" ] || ng "$LINENO"
 
 ### STRANGE INPUT ###
 
-out=$(./passcheck)
+out=$(echo "" | python3 ./wordcounter)
 [ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
-out=$(./passcheck abc)
+out=$(python3 ./wordcounter < /dev/null)
 [ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
-out=$(./passcheck abc12345 def67890)
+out=$(echo "   " | python3 ./wordcounter)
 [ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
+out=$(echo "　　　" | python3 ./wordcounter)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
 
 [ "${res}" = 0 ] && echo OK
-exit $res
+exit "$res"
