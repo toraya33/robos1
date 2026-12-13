@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Toranosuke Hijiya
+# SPDX-License-Identifier: BSD-3-Clause
+import sys
+
+def main():
+    try:
+        text = input()
+    except EOFError:
+        print("エラー：入力がありません。", file=sys.stderr)
+        return 1
+
+    if text == "":
+        print("エラー：文章がありません。", file=sys.stderr)
+        return 1
+
+    count = len(text)
+
+    print(count)
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
